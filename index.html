@@ -1,0 +1,692 @@
+<<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DALANG STORE — Manga Edition Bio Link & Katalog</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Bangers (Manga Title), Space Grotesk & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                        manga: ['Bangers', 'cursive'],
+                    },
+                    boxShadow: {
+                        'manga': '4px 4px 0px 0px #ffffff',
+                        'manga-sm': '3px 3px 0px 0px #ffffff',
+                        'manga-red': '4px 4px 0px 0px #ef4444',
+                    },
+                    animation: {
+                        'float-slow': 'floatSlow 5s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+                        'panel-in': 'panelIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                    },
+                    keyframes: {
+                        floatSlow: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-6px)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { boxShadow: '4px 4px 0px 0px #ef4444' },
+                            '50%': { boxShadow: '6px 6px 0px 0px #ffffff' },
+                        },
+                        panelIn: {
+                            '0%': { opacity: '0', transform: 'translateY(16px) scale(0.98)' },
+                            '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#09090b] text-white antialiased selection:bg-rose-600 selection:text-white min-h-screen flex flex-col items-center relative overflow-x-hidden">
+
+    <!-- CANVAS BACKGROUND ANIMASI MANGA BERGERAK (Speed Lines & Halftone Partikel) -->
+    <canvas id="mangaBgCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Container Utama -->
+    <main class="relative z-10 w-full max-w-xl px-4 py-6 sm:py-10 flex flex-col gap-6">
+
+        <!-- PANEL BANNER MANGA 16:9 ANTI-TERPOTONG -->
+        <section class="w-full animate-panel-in">
+            <!-- Panel komik tebal dengan rasio tepat 16:9 -->
+            <div class="relative w-full aspect-video bg-zinc-950 border-[3px] border-white shadow-manga hover:shadow-manga-red transition-shadow duration-300 overflow-hidden group">
+                <!-- Ganti URL src di bawah dengan link foto atau GIF 16:9 Anda -->
+                <img 
+                    src="https://www.image2url.com/r2/default/videos/1795870632586-90f9148c-b3f7-4993-90c3-c0a0387cb68f.mp4" 
+                    onerror="this.src='https://placehold.co/1280x720/18181b/f43f5e?text=DALANG+STORE'"
+                    alt="Banner DalangStore" 
+                    class="w-full h-full object-contain sm:object-cover object-center grayscale contrast-125 group-hover:grayscale-0 group-hover:scale-[1.02] transition-all duration-500"
+                >
+                <!-- Efek Halftone Overlay tipis -->
+                <div class="absolute inset-0 pointer-events-none opacity-15"
+                     style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 6px 6px;"></div>
+
+                <!-- Label Badge di Pojok Kiri Atas Banner -->
+                <div class="absolute top-2.5 left-2.5 px-2.5 py-0.5 bg-rose-600 text-white border-2 border-white font-display font-extrabold text-[11px] uppercase tracking-widest shadow-manga-sm">
+                    OFFICIAL STORE
+                </div>
+
+                <!-- Tombol Share Ikon Saja di Pojok Kanan Atas Banner -->
+                <button onclick="shareProfile()" aria-label="Bagikan Halaman" title="Salin Link"
+                        class="absolute top-2.5 right-2.5 z-20 w-8 h-8 sm:w-9 sm:h-9 bg-zinc-950/90 hover:bg-rose-600 text-white border-2 border-white shadow-manga-sm active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all flex items-center justify-center">
+                    <i class="fa-solid fa-share-nodes text-xs sm:text-sm"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- PROFIL DALANG STORE (GAYA KARAKTER MANGA) -->
+        <section class="flex flex-col items-center text-center -mt-12 sm:-mt-14 relative z-20 px-2 animate-panel-in" style="animation-delay: 140ms;">
+            <div class="relative animate-float-slow">
+                <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 bg-white border-[3px] border-black shadow-manga-red">
+                    <img 
+                        src="https://placehold.co/300x300/09090b/ffffff?text=DS" 
+                        alt="Logo Dalang Store" 
+                        class="w-full h-full object-cover rounded-full border-2 border-black grayscale contrast-125 hover:grayscale-0 transition-all duration-300"
+                    >
+                </div>
+                <!-- Badge Stempel Manga -->
+                <div title="Terverifikasi" class="absolute -bottom-1 -right-1 px-2 py-0.5 bg-rose-600 text-white border-2 border-white text-[10px] font-extrabold uppercase tracking-wider rotate-6 shadow">
+                    PRO ✓
+                </div>
+            </div>
+
+            <h1 class="mt-3 font-manga text-4xl sm:text-5xl tracking-wider text-white drop-shadow-[3px_3px_0px_#e11d48] uppercase">
+                DALANG STORE
+            </h1>
+            
+            <!-- Kotak Narasi Komik (Caption Box) -->
+            <div class="mt-2 px-4 py-2.5 bg-zinc-950/90 backdrop-blur-sm border-2 border-white shadow-manga-sm max-w-md">
+                <p class="text-xs sm:text-sm text-zinc-200 font-medium leading-relaxed">
+                    Pusat Panel Pterodactyl, Cloud VPS DigitalOcean, Aplikasi Editing Pro, Streaming Lifetime & Kemitraan Reseller Terpercaya.
+                </p>
+            </div>
+        </section>
+
+        <!-- TAUTAN UTAMA PANEL KOMIK (WA, TELE, SALURAN WA, KATALOG) -->
+        <section class="flex flex-col gap-3.5 animate-panel-in" style="animation-delay: 200ms;">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <!-- Tombol WhatsApp Admin -->
+                <a href="https://wa.me/6281234567890?text=Halo%20Admin%20Dalang%20Store%2C%20saya%20ingin%20tanya%20produknya" target="_blank" rel="noopener noreferrer"
+                   class="group flex items-center justify-between p-3.5 bg-emerald-500 hover:bg-emerald-400 text-black border-[2.5px] border-white shadow-manga hover:-translate-y-0.5 active:translate-x-[3px] active:translate-y-[3px] active:shadow-none transition-all">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-black text-emerald-400 border-2 border-black flex items-center justify-center text-xl group-hover:rotate-6 transition-transform">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </div>
+                        <div class="text-left">
+                            <div class="text-sm font-display font-extrabold uppercase leading-tight">WhatsApp Admin</div>
+                            <div class="text-[11px] font-bold text-black/80">Chat & Order Langsung</div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-bolt text-sm group-hover:scale-125 transition-transform"></i>
+                </a>
+
+                <!-- Tombol Telegram -->
+                <a href="https://t.me/username_admin" target="_blank" rel="noopener noreferrer"
+                   class="group flex items-center justify-between p-3.5 bg-sky-400 hover:bg-sky-300 text-black border-[2.5px] border-white shadow-manga hover:-translate-y-0.5 active:translate-x-[3px] active:translate-y-[3px] active:shadow-none transition-all">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-black text-sky-400 border-2 border-black flex items-center justify-center text-xl group-hover:-rotate-6 transition-transform">
+                            <i class="fa-brands fa-telegram"></i>
+                        </div>
+                        <div class="text-left">
+                            <div class="text-sm font-display font-extrabold uppercase leading-tight">Telegram</div>
+                            <div class="text-[11px] font-bold text-black/80">Kontak & Info Stok</div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-bolt text-sm group-hover:scale-125 transition-transform"></i>
+                </a>
+            </div>
+
+            <!-- Tombol Saluran WhatsApp -->
+            <a href="https://whatsapp.com/channel/0029VaXXXXXXXXXXXX" target="_blank" rel="noopener noreferrer"
+               class="group flex items-center justify-between p-3.5 bg-zinc-900 hover:bg-zinc-800 text-white border-[2.5px] border-white shadow-manga hover:-translate-y-0.5 active:translate-x-[3px] active:translate-y-[3px] active:shadow-none transition-all">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-10 h-10 bg-white text-black border-2 border-black flex items-center justify-center text-lg group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-bullhorn"></i>
+                    </div>
+                    <div>
+                        <div class="text-sm font-display font-extrabold uppercase flex items-center gap-2">
+                            Saluran WhatsApp
+                            <span class="px-2 py-0.5 text-[10px] bg-rose-600 text-white border border-white font-extrabold uppercase animate-pulse">JOIN!</span>
+                        </div>
+                        <div class="text-xs text-zinc-400">Testimoni transaksi, update restock & promo</div>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-sm text-white group-hover:translate-x-1.5 transition-transform"></i>
+            </a>
+
+            <!-- Tombol Pintasan Katalog -->
+            <a href="#katalog-section"
+               class="group flex items-center justify-between p-3.5 bg-rose-600 hover:bg-rose-500 text-white border-[2.5px] border-white shadow-manga hover:-translate-y-0.5 active:translate-x-[3px] active:translate-y-[3px] active:shadow-none transition-all">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-10 h-10 bg-black text-white border-2 border-white flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <div>
+                        <div class="text-sm font-display font-extrabold uppercase tracking-wide">Katalog Produk Dalang Store</div>
+                        <div class="text-xs text-rose-100">Pilih item di bawah & checkout via WA atau Web</div>
+                    </div>
+                </div>
+                <i class="fa-solid fa-arrow-down text-sm group-hover:translate-y-1 transition-transform"></i>
+            </a>
+        </section>
+
+        <!-- BAGIAN KATALOG PRODUK (GAYA PANEL MANGA) -->
+        <section id="katalog-section" class="pt-3 flex flex-col gap-4 animate-panel-in" style="animation-delay: 260ms;">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b-2 border-white pb-3">
+                <div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-widest text-rose-500">CHAPTER 01 // CATALOG</span>
+                    <h2 class="font-manga text-3xl tracking-wide text-white uppercase leading-none mt-0.5">
+                        DAFTAR PRODUK
+                    </h2>
+                </div>
+
+                <!-- Filter Kategori Gaya Manga -->
+                <div class="flex items-center gap-2 overflow-x-auto pb-1" id="categoryFilters">
+                    <button onclick="filterProducts('all')" data-cat="all" class="filter-btn active px-3 py-1.5 text-xs font-extrabold uppercase bg-white text-black border-2 border-white shadow-manga-red transition whitespace-nowrap">
+                        Semua
+                    </button>
+                    <button onclick="filterProducts('cloud')" data-cat="cloud" class="filter-btn px-3 py-1.5 text-xs font-extrabold uppercase bg-zinc-900 text-white border-2 border-white hover:bg-zinc-800 transition whitespace-nowrap">
+                        Panel & VPS
+                    </button>
+                    <button onclick="filterProducts('apps')" data-cat="apps" class="filter-btn px-3 py-1.5 text-xs font-extrabold uppercase bg-zinc-900 text-white border-2 border-white hover:bg-zinc-800 transition whitespace-nowrap">
+                        App & Streaming
+                    </button>
+                    <button onclick="filterProducts('reseller')" data-cat="reseller" class="filter-btn px-3 py-1.5 text-xs font-extrabold uppercase bg-zinc-900 text-white border-2 border-white hover:bg-zinc-800 transition whitespace-nowrap">
+                        Reseller
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid Kartu Produk -->
+            <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Produk di-render via JavaScript -->
+            </div>
+        </section>
+
+        <!-- KEUNGGULAN TOKO (PANEL KOMIK 3 KOLOM) -->
+        <section class="grid grid-cols-3 gap-3 pt-2">
+            <div class="p-3 bg-zinc-950/90 border-2 border-white shadow-manga-sm hover:-translate-y-1 transition-transform text-center">
+                <i class="fa-solid fa-shield-halved text-rose-500 text-lg mb-1"></i>
+                <div class="text-xs font-display font-extrabold uppercase">Bergaransi</div>
+                <div class="text-[10px] text-zinc-400">Sesuai S&K</div>
+            </div>
+            <div class="p-3 bg-zinc-950/90 border-2 border-white shadow-manga-sm hover:-translate-y-1 transition-transform text-center">
+                <i class="fa-solid fa-bolt text-amber-400 text-lg mb-1"></i>
+                <div class="text-xs font-display font-extrabold uppercase">Proses Kilat</div>
+                <div class="text-[10px] text-zinc-400">Anti Lama</div>
+            </div>
+            <div class="p-3 bg-zinc-950/90 border-2 border-white shadow-manga-sm hover:-translate-y-1 transition-transform text-center">
+                <i class="fa-solid fa-headset text-emerald-400 text-lg mb-1"></i>
+                <div class="text-xs font-display font-extrabold uppercase">Full Support</div>
+                <div class="text-[10px] text-zinc-400">WA & Tele</div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="text-center pt-4 pb-6 border-t-2 border-zinc-800">
+            <p class="text-xs font-bold uppercase tracking-wider text-zinc-400">
+                &copy; 2026 <span class="text-white">DALANG STORE</span> — ALL RIGHTS RESERVED.
+            </p>
+        </footer>
+    </main>
+
+    <!-- MODAL DETAIL PRODUK (GAYA POP-UP PANEL MANGA) -->
+    <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm transition-opacity">
+        <div class="relative w-full max-w-md bg-zinc-950 border-[3px] border-white shadow-manga-red p-5 sm:p-6 animate-panel-in">
+            <button onclick="closeModal()" aria-label="Tutup" class="absolute -top-3.5 -right-3.5 w-9 h-9 bg-rose-600 hover:bg-rose-500 text-white border-2 border-white font-extrabold flex items-center justify-center shadow-manga-sm transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div id="modalContent">
+                <!-- Konten modal diisi dinamis via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFIKASI MANGA -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 bg-white text-black border-2 border-black shadow-manga-red text-xs font-extrabold uppercase tracking-wider flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300">
+        <i class="fa-solid fa-check text-rose-600"></i>
+        <span id="toastText">LINK BERHASIL DISALIN!</span>
+    </div>
+
+    <script>
+        // ==========================================
+        // ANIMASI BACKGROUND CANVAS MANGA (BERGERAK)
+        // ==========================================
+        (function initMangaBackground() {
+            const canvas = document.getElementById('mangaBgCanvas');
+            const ctx = canvas.getContext('2d');
+            let width, height;
+            let particles = [];
+            let speedLines = [];
+            let angleOffset = 0;
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+                createElements();
+            }
+
+            function createElements() {
+                // Partikel Halftone & Kotak Komik Melayang
+                particles = [];
+                const particleCount = Math.min(45, Math.floor((width * height) / 22000));
+                for (let i = 0; i < particleCount; i++) {
+                    particles.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        size: Math.random() * 4 + 2,
+                        speedY: -(Math.random() * 0.6 + 0.2),
+                        speedX: (Math.random() - 0.5) * 0.3,
+                        isRed: Math.random() > 0.75,
+                        alpha: Math.random() * 0.35 + 0.1,
+                        shape: Math.random() > 0.5 ? 'circle' : 'square'
+                    });
+                }
+
+                // Garis Kecepatan Manga (Action Lines) di Pinggir Layar
+                speedLines = [];
+                const lineCount = 36;
+                for (let i = 0; i < lineCount; i++) {
+                    speedLines.push({
+                        angle: (Math.PI * 2 * i) / lineCount,
+                        lengthRatio: Math.random() * 0.22 + 0.12,
+                        speed: Math.random() * 0.02 + 0.01,
+                        pulsePhase: Math.random() * Math.PI * 2,
+                        lineWidth: Math.random() * 1.8 + 0.5
+                    });
+                }
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+
+                // 1. Gambar Pola Titik Halftone Statis Halus
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
+                const gridSpacing = 24;
+                for (let gx = 0; gx < width; gx += gridSpacing) {
+                    for (let gy = 0; gy < height; gy += gridSpacing) {
+                        ctx.beginPath();
+                        ctx.arc(gx, gy, 1, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+
+                // 2. Gambar Garis Kecepatan Manga Berdenyut & Berputar Pelan
+                const cx = width / 2;
+                const cy = height / 2;
+                const maxRadius = Math.hypot(cx, cy);
+                angleOffset += 0.0015;
+
+                speedLines.forEach(line => {
+                    line.pulsePhase += line.speed;
+                    const dynamicLen = line.lengthRatio + Math.sin(line.pulsePhase) * 0.06;
+                    const startR = maxRadius * (1 - dynamicLen);
+                    const endR = maxRadius * 1.05;
+                    const currentAngle = line.angle + angleOffset;
+
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.07)';
+                    ctx.lineWidth = line.lineWidth;
+                    ctx.beginPath();
+                    ctx.moveTo(cx + Math.cos(currentAngle) * startR, cy + Math.sin(currentAngle) * startR);
+                    ctx.lineTo(cx + Math.cos(currentAngle) * endR, cy + Math.sin(currentAngle) * endR);
+                    ctx.stroke();
+                });
+
+                // 3. Gambar Partikel Panel & Titik Tinta Melayang ke Atas
+                particles.forEach(p => {
+                    p.y += p.speedY;
+                    p.x += p.speedX;
+
+                    if (p.y < -10) {
+                        p.y = height + 10;
+                        p.x = Math.random() * width;
+                    }
+
+                    ctx.fillStyle = p.isRed
+                        ? `rgba(244, 63, 94, ${p.alpha + 0.15})`
+                        : `rgba(255, 255, 255, ${p.alpha})`;
+
+                    if (p.shape === 'circle') {
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                        ctx.fill();
+                    } else {
+                        ctx.fillRect(p.x, p.y, p.size * 1.5, p.size * 1.5);
+                    }
+                });
+
+                requestAnimationFrame(animate);
+            }
+
+            window.addEventListener('resize', resize);
+            window.addEventListener('load', () => {
+                resize();
+                animate();
+            });
+            // Jalankan segera jika DOM sudah siap
+            resize();
+            animate();
+        })();
+
+        // ==========================================
+        // KONFIGURASI NOMOR WA & LINK WEB ORDER DALANG STORE
+        // ==========================================
+        const CONFIG = {
+            whatsappNumber: "6281234567890", // Ganti dengan nomor WA Dalang Store (format 628xxx)
+            webStoreUrl: "https://dalangstore.my.id/order" // Ganti dengan link website order otomatis Anda
+        };
+
+        // ==========================================
+        // DATA KATALOG PRODUK DALANG STORE
+        // ==========================================
+        const PRODUCTS = [
+            {
+                id: "panel-pterodactyl",
+                category: "cloud",
+                badge: "HOT ITEM",
+                badgeColor: "bg-purple-500 text-white",
+                icon: "fa-solid fa-server",
+                iconBg: "bg-purple-500 text-white",
+                title: "Panel Pterodactyl",
+                subtitle: "Hosting Bot WA, Discord & Game • Anti Delay",
+                price: "Rp 5.000",
+                period: "/ bulan",
+                description: "Panel Pterodactyl spesifikasi tinggi untuk menjalankan script Bot WhatsApp, Bot Telegram, Node.js, Python, maupun server game ringan 24 jam non-stop tanpa perlu menyalakan HP/PC.",
+                features: [
+                    "Pilihan Paket RAM 1GB hingga Unlimited",
+                    "Server Stabil Uptime 99.9% & Anti DDoS",
+                    "Tersedia Paket Reseller & Admin Panel",
+                    "Garansi Aktif & Free Bantuan Setup Awal"
+                ],
+                webSlug: "panel-pterodactyl"
+            },
+            {
+                id: "vps-do",
+                category: "cloud",
+                badge: "BEST SELLER",
+                badgeColor: "bg-sky-400 text-black",
+                icon: "fa-brands fa-digital-ocean",
+                iconBg: "bg-sky-400 text-black",
+                title: "VPS DigitalOcean",
+                subtitle: "High Speed Cloud Server • Full Root",
+                price: "Rp 45.000",
+                period: "/ bulan",
+                description: "Server cloud performa tinggi dengan akses full root SSH, pilihan region Singapore (SG), US, dan Eropa. Cocok untuk bot, tunneling, website, maupun panel.",
+                features: [
+                    "Pilihan RAM 1GB hingga 16GB (AMD / Intel)",
+                    "Region Singapore (Ping Rendah Indo)",
+                    "Free Rebuild OS & Ganti IP (Sesuai Paket)",
+                    "Garansi Aktif & Support Kendala Teknis"
+                ],
+                webSlug: "vps-digital-ocean"
+            },
+            {
+                id: "am-1thn",
+                category: "apps",
+                badge: "PROMO HEMAT",
+                badgeColor: "bg-emerald-400 text-black",
+                icon: "fa-solid fa-wand-magic-sparkles",
+                iconBg: "bg-emerald-400 text-black",
+                title: "Alight Motion Premium 1 Thn",
+                subtitle: "Full Fitur Pro • Tanpa Watermark",
+                price: "Rp 20.000",
+                period: "/ 1 tahun",
+                description: "Nikmati fitur editing video & motion graphics profesional tanpa batas selama 1 tahun penuh. Support Android & iOS.",
+                features: [
+                    "Bebas Watermark & Iklan",
+                    "Akses Semua Efek, Font & Preset XML",
+                    "Ekspor Video Kualitas Tinggi (4K / 60fps)",
+                    "Garansi Penuh 1 Tahun"
+                ],
+                webSlug: "alight-motion-1-tahun"
+            },
+            {
+                id: "viu-lifetime",
+                category: "apps",
+                badge: "LIFETIME",
+                badgeColor: "bg-amber-400 text-black",
+                icon: "fa-solid fa-play",
+                iconBg: "bg-amber-400 text-black",
+                title: "Viu Premium Lifetime",
+                subtitle: "Nonton Drakor & Anime Bebas Iklan",
+                price: "Rp 15.000",
+                period: "/ sekali bayar",
+                description: "Akun Viu Premium masa aktif panjang (anti limit) untuk nonton drama Korea, anime, dan variety show favorit sepuasnya.",
+                features: [
+                    "Streaming Kualitas Full HD 1080p",
+                    "Download Episode untuk Nonton Offline",
+                    "Subtitle Bahasa Indonesia Lengkap",
+                    "Anti Limit & Bergaransi"
+                ],
+                webSlug: "viu-premium-lifetime"
+            },
+            {
+                id: "reseller-netflix",
+                category: "reseller",
+                badge: "PELUANG CUAN",
+                badgeColor: "bg-rose-500 text-white",
+                icon: "fa-solid fa-film",
+                iconBg: "bg-rose-500 text-white",
+                title: "Reseller Netflix Premium",
+                subtitle: "Harga Modal Agen • Siap Jual Kembali",
+                price: "Rp 50.000",
+                period: "/ join mitra",
+                description: "Gabung menjadi mitra Reseller Netflix UHD 4K di Dalang Store. Dapatkan harga khusus agen untuk Private Profile maupun Sharing dengan stok melimpah.",
+                features: [
+                    "Harga Modal Jauh Lebih Murah dari Pasar",
+                    "Tersedia Paket 1P1U, 1P2U & Semi Private",
+                    "Grup Khusus Reseller & Info Update Stok",
+                    "Garansi Replace Cepat Jika Terjadi Kendala"
+                ],
+                webSlug: "reseller-netflix"
+            }
+        ];
+
+        // ==========================================
+        // RENDER KATALOG PRODUK
+        // ==========================================
+        const productGrid = document.getElementById('productGrid');
+
+        function renderProducts(filter = 'all') {
+            productGrid.innerHTML = '';
+            const filtered = filter === 'all' 
+                ? PRODUCTS 
+                : PRODUCTS.filter(p => p.category === filter);
+
+            filtered.forEach((item, index) => {
+                const waText = encodeURIComponent(`Halo Admin Dalang Store, saya ingin order *${item.title}* (${item.price}). Mohon info ketersediaannya.`);
+                const waLink = `https://wa.me/${CONFIG.whatsappNumber}?text=${waText}`;
+                const webLink = `${CONFIG.webStoreUrl}/${item.webSlug}`;
+
+                const card = document.createElement('div');
+                card.style.animationDelay = `${index * 70}ms`;
+                card.className = "animate-panel-in group bg-zinc-950/95 border-[2.5px] border-white shadow-manga hover:shadow-manga-red hover:-translate-y-1 p-4 flex flex-col justify-between transition-all duration-300";
+                
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-3">
+                            <div class="w-11 h-11 ${item.iconBg} border-2 border-white flex items-center justify-center text-xl shrink-0 group-hover:scale-110 group-hover:-rotate-3 transition-transform">
+                                <i class="${item.icon}"></i>
+                            </div>
+                            <span class="px-2 py-0.5 border border-white text-[10px] font-extrabold uppercase tracking-wider ${item.badgeColor}">
+                                ${item.badge}
+                            </span>
+                        </div>
+
+                        <h3 class="font-display font-extrabold text-base uppercase tracking-tight text-white group-hover:text-rose-400 transition-colors">
+                            ${item.title}
+                        </h3>
+                        <p class="text-xs text-zinc-400 mt-0.5">
+                            ${item.subtitle}
+                        </p>
+
+                        <div class="mt-3 pt-2.5 border-t border-dashed border-zinc-700 flex items-baseline gap-1.5">
+                            <span class="font-display text-xl font-extrabold text-white">${item.price}</span>
+                            <span class="text-[11px] font-bold text-zinc-400">${item.period}</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 flex flex-col gap-2">
+                        <!-- Baris Tombol Aksi Langsung ke WA & Web -->
+                        <div class="grid grid-cols-2 gap-2">
+                            <a href="${waLink}" target="_blank" rel="noopener noreferrer"
+                               class="flex items-center justify-center gap-1.5 py-2 px-2.5 bg-emerald-500 hover:bg-emerald-400 text-black border-2 border-white text-xs font-extrabold uppercase transition active:translate-y-0.5">
+                                <i class="fa-brands fa-whatsapp text-sm"></i>
+                                <span>Order WA</span>
+                            </a>
+                            <a href="${webLink}" target="_blank" rel="noopener noreferrer"
+                               class="flex items-center justify-center gap-1.5 py-2 px-2.5 bg-rose-600 hover:bg-rose-500 text-white border-2 border-white text-xs font-extrabold uppercase transition active:translate-y-0.5">
+                                <i class="fa-solid fa-globe text-xs"></i>
+                                <span>Via Web</span>
+                            </a>
+                        </div>
+                        <!-- Tombol Lihat Detail Spesifikasi -->
+                        <button onclick="openProductModal('${item.id}')"
+                                class="w-full py-1.5 px-3 bg-zinc-900 hover:bg-white hover:text-black text-zinc-200 border border-zinc-600 hover:border-white text-[11px] font-extrabold uppercase tracking-wider transition">
+                            [ + ] Detail & Fitur
+                        </button>
+                    </div>
+                `;
+                productGrid.appendChild(card);
+            });
+        }
+
+        // ==========================================
+        // FILTER KATEGORI
+        // ==========================================
+        function filterProducts(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.className = "filter-btn active px-3 py-1.5 text-xs font-extrabold uppercase bg-white text-black border-2 border-white shadow-manga-red transition whitespace-nowrap";
+                } else {
+                    btn.className = "filter-btn px-3 py-1.5 text-xs font-extrabold uppercase bg-zinc-900 text-white border-2 border-white hover:bg-zinc-800 transition whitespace-nowrap";
+                }
+            });
+            renderProducts(category);
+        }
+
+        // ==========================================
+        // MODAL DETAIL PRODUK
+        // ==========================================
+        const modal = document.getElementById('productModal');
+        const modalContent = document.getElementById('modalContent');
+
+        function openProductModal(productId) {
+            const item = PRODUCTS.find(p => p.id === productId);
+            if (!item) return;
+
+            const waText = encodeURIComponent(`Halo Admin Dalang Store, saya ingin order *${item.title}* (${item.price}). Mohon diproses ya.`);
+            const waLink = `https://wa.me/${CONFIG.whatsappNumber}?text=${waText}`;
+            const webLink = `${CONFIG.webStoreUrl}/${item.webSlug}`;
+
+            const featuresHtml = item.features.map(f => `
+                <li class="flex items-start gap-2 text-xs text-zinc-200">
+                    <i class="fa-solid fa-square-check text-rose-500 mt-0.5 shrink-0"></i>
+                    <span>${f}</span>
+                </li>
+            `).join('');
+
+            modalContent.innerHTML = `
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-12 h-12 ${item.iconBg} border-2 border-white flex items-center justify-center text-2xl shrink-0">
+                        <i class="${item.icon}"></i>
+                    </div>
+                    <div>
+                        <span class="px-2 py-0.5 border border-white text-[10px] font-extrabold uppercase ${item.badgeColor}">${item.badge}</span>
+                        <h3 class="font-display text-lg font-extrabold uppercase text-white mt-1">${item.title}</h3>
+                    </div>
+                </div>
+
+                <p class="text-xs text-zinc-300 leading-relaxed mb-4">
+                    ${item.description}
+                </p>
+
+                <div class="p-3.5 bg-zinc-900 border-2 border-white mb-4">
+                    <div class="text-xs font-extrabold uppercase mb-2 text-rose-400">Spesifikasi & Keuntungan:</div>
+                    <ul class="space-y-2">
+                        ${featuresHtml}
+                    </ul>
+                </div>
+
+                <div class="flex items-center justify-between mb-4 px-1 border-t border-dashed border-zinc-700 pt-3">
+                    <span class="text-xs font-bold uppercase text-zinc-400">Harga Paket</span>
+                    <div>
+                        <span class="font-display text-xl font-extrabold text-white">${item.price}</span>
+                        <span class="text-xs text-zinc-400">${item.period}</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <a href="${waLink}" target="_blank" rel="noopener noreferrer"
+                       class="flex items-center justify-center gap-2 py-3 px-4 bg-emerald-500 hover:bg-emerald-400 text-black border-2 border-white shadow-manga-sm text-xs font-extrabold uppercase transition">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>Order WA</span>
+                    </a>
+                    <a href="${webLink}" target="_blank" rel="noopener noreferrer"
+                       class="flex items-center justify-center gap-2 py-3 px-4 bg-rose-600 hover:bg-rose-500 text-white border-2 border-white shadow-manga-sm text-xs font-extrabold uppercase transition">
+                        <i class="fa-solid fa-cart-shopping text-sm"></i>
+                        <span>Order Web</span>
+                    </a>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Tutup modal jika klik area luar
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        // ==========================================
+        // FUNGSI BAGIKAN LINK (COPY CLIPBOARD)
+        // ==========================================
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastText').textContent = message;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none');
+            }, 2500);
+        }
+
+        function shareProfile() {
+            const tempInput = document.createElement('input');
+            tempInput.value = window.location.href;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('LINK DALANG STORE DISALIN!');
+            } catch (err) {
+                showToast('GAGAL MENYALIN LINK');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Inisialisasi tampilan awal
+        renderProducts('all');
+    </script>
+</body>
+</html>
